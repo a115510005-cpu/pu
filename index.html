@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小王子</title><meta name="description" content="《小王子》的傳記、情節與影片介紹">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#17254a;--deep:#0f1933;--paper:#f5f7fc;--star:#ffd45c;--rose:#c92f4f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--night) radial-gradient(#ffffff55 1px,transparent 1.5px) 0 0/90px 90px;color:var(--paper);font:17px/1.9 "Noto Sans TC",sans-serif}
+h1,h2,h3,blockquote{font-family:"Noto Serif TC",serif;line-height:1.4}
+h1{font-size:clamp(2.4rem,7vw,4rem);color:var(--star);margin:.6em 0 .2em}
+a{color:var(--star)}:focus-visible{outline:3px solid var(--star);outline-offset:3px}
+header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:10px 5%;background:var(--deep)}
+.logo img{height:44px;border-radius:50%;display:block}
+nav a{margin-left:24px;color:var(--paper);text-decoration:none}nav a[aria-current]{color:var(--star);border-bottom:2px solid}
+main{max-width:960px;margin:auto;padding:24px 20px 60px}
+img,video,iframe{max-width:100%;width:100%;border:0;border-radius:12px}iframe{height:320px}
+.hero{position:relative}.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:200px 200px 12px 12px}
+.track img{flex:0 0 100%;aspect-ratio:16/9;object-fit:cover;scroll-snap-align:start;border-radius:0}
+.hero button{position:absolute;top:45%;left:10px;width:44px;height:44px;border-radius:50%}.hero button+button{left:auto;right:10px}
+button{border:0;background:var(--star);color:var(--deep);font:700 1rem "Noto Sans TC",sans-serif;padding:8px 18px;border-radius:24px;cursor:pointer}
+blockquote{margin:0 0 24px;font-size:1.35rem}.jump a{margin-right:20px}
+section{scroll-margin-top:80px;margin-top:56px}h2{color:var(--star);font-size:2rem}
+table{width:100%;border-collapse:collapse;margin:24px 0}th,td{border-bottom:1px solid #ffffff33;padding:10px;text-align:left}
+.banner{max-height:340px;object-fit:cover}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+article{display:flex;flex-direction:column;background:var(--paper);color:var(--deep);padding:14px;border-radius:12px}
+article img{aspect-ratio:3/4;object-fit:cover}article h3{font-size:1.1rem}article button{margin-top:auto}
+.price b{color:var(--rose);font-size:1.4rem;margin-left:8px}
+address{font-style:normal;font-size:1.2rem;margin-bottom:24px}address a{overflow-wrap:anywhere}
+footer{text-align:center;padding:24px;background:var(--deep)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+nav{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:4px 16px}nav a{margin:0}
+header button{padding:4px 14px}.bag{position:relative;font-size:1.5rem}.bag b{position:absolute;top:-4px;right:-10px;background:var(--rose);color:#fff;font-size:.75rem;line-height:1;padding:4px 6px;border-radius:9px}
+dialog{width:min(480px,94vw);border:0;border-radius:16px;padding:22px;background:var(--paper);color:var(--deep)}dialog::backdrop{background:#000a}dialog h2{color:var(--deep);margin:0 0 12px;font-size:1.5rem}
+input,textarea,select{width:100%;padding:10px;margin:5px 0 12px;border:1px solid #9aa4bf;border-radius:8px;font:inherit}
+input[type=radio]{width:auto;margin-right:8px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0}.alt{background:#dde2ef}.err{color:var(--rose);min-height:1.5em;margin:0}
+.search{display:flex;gap:8px;margin-bottom:20px}.search input{margin:0}.search button{white-space:nowrap}mark{background:var(--star)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:28px 0}.cards a,.cards div{background:#ffffff14;border-radius:16px;padding:18px;text-align:center;text-decoration:none;color:var(--paper);font-size:1.05rem;transition:transform .2s}.cards a:hover{transform:translateY(-6px)}.cards span{display:block;font-size:2.4rem}
+.sky{height:150px;position:relative;text-align:center;font-size:5rem;line-height:150px}.sky span{display:inline-block;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-18px) rotate(8deg)}}@media(prefers-reduced-motion:reduce){.sky span{animation:none}}
+details{background:#ffffff14;border-radius:12px;padding:12px 18px;margin:10px 0}summary{cursor:pointer;font-weight:700}
+
+.shoot{position:fixed;width:110px;height:2px;background:linear-gradient(90deg,transparent,#fff);pointer-events:none;z-index:1;animation:shoot 1.4s linear forwards}
+@keyframes shoot{to{transform:translate(360px,200px) rotate(29deg);opacity:0}}.shoot{rotate:0deg;transform:rotate(29deg)}
+.spark{position:fixed;pointer-events:none;z-index:9;animation:up .9s ease-out forwards}@keyframes up{to{transform:translate(var(--x),-90px);opacity:0}}
+.planets{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}.planets button{width:96px;height:96px;border-radius:50%;font-size:2.4rem;padding:0;background:radial-gradient(circle at 30% 30%,var(--c),#0f1933);box-shadow:0 0 22px var(--c);transition:transform .25s}.planets button:hover,.planets .on{transform:scale(1.15) rotate(8deg)}
+.say,.game{background:#ffffff14;border-radius:20px;padding:20px;text-align:center;margin:20px 0}.fox{font-size:4.5rem;background:none;padding:0}meter{width:min(320px,90%);height:22px}
+article{transition:transform .15s}.fly{position:fixed;font-size:2rem;z-index:9;pointer-events:none;transition:all .8s cubic-bezier(.5,-.4,.7,1)}
+</style></head><body>
+<header><a class="logo" href="index.html"><img src="https://a115510005-cpu.github.io/uyu/pictures/images.jpg" alt="小王子"></a><nav><a href="index.html" aria-current=page>首頁</a><a href="shop.html">商品</a><a href="contact.html">聯絡</a><a class="bag" href="shop.html#cart" aria-label="購物車">🛒<b>0</b></a><button id="login">登入／註冊</button></nav></header>
+<main><form class="search" id="find"><input name="q" type="search" placeholder="搜尋故事內容，例如：玫瑰" aria-label="搜尋"><button>搜尋</button></form><p id="found" role="status"></p>
+<div class="hero"><div class="track"><img src="https://a115510005-cpu.github.io/uyu/pictures/小王子與星空飛行夢境.png" alt="小王子與星空飛行夢境"><img src="https://a115510005-cpu.github.io/uyu/pictures/小王子與玻璃罩玫瑰.png" alt="小王子與玻璃罩玫瑰"><img src="https://a115510005-cpu.github.io/uyu/pictures/小王子與狐狸共賞星河.png" alt="小王子與狐狸共賞星河"></div><button data-go="-1" aria-label="上一張">‹</button><button data-go="1" aria-label="下一張">›</button></div>
+<h1>小王子</h1><blockquote>真正重要的東西，用眼睛是看不見的，必須用心去感受。</blockquote>
+<div class="cards"><a href="#a2"><span>📖</span>閱讀故事</a><a href="shop.html"><span>🛍️</span>逛逛書店</a><a href="contact.html"><span>💌</span>寫信給我們</a></div><h2>跟小王子遊六顆星球</h2><div class="planets"><button style="--c:#b887ff" aria-label="國王">👑</button><button style="--c:#ff8fb1" aria-label="自負者">🎩</button><button style="--c:#e0604f" aria-label="酒鬼">🍷</button><button style="--c:#5fd0a0" aria-label="商人">💰</button><button style="--c:#ffd45c" aria-label="點燈人">🏮</button><button style="--c:#5aaeff" aria-label="地理學家">🗺️</button></div><p class="say" id="say" role="status">點一顆星球，看看你會遇見誰。</p><div class="game"><h2>馴服狐狸</h2><button class="fox" aria-label="靠近狐狸">🦊</button><br><meter max="10" value="0"></meter><p id="tame" role="status">點狐狸 10 次，和牠成為朋友。</p></div><p class="jump"><a href="#a1">傳記</a><a href="#a2">情節</a><a href="#video">影片</a></p>
+<section id="a1"><h2>傳記</h2>
+<p>《小王子》（法語：Le Petit Prince，法語發音：[lə p(ə)ti pʁɛ̃s]）是法國作家兼軍事飛行員安托萬·德·聖修伯里創作並親自繪製插圖的一部中篇小說。該書由雷納爾與希區考克在美國紐約同時以英語和法語於1943年4月6日出版。並在法國解放後以遺作形式出版；此前，聖修伯里的作品曾被維希法國禁止。</p>
+<p>《小王子》的故事描述一位年輕的王子拜訪多個星球（包括地球）的歷程，探討孤獨、友誼、愛與失落等主題。雖然表面上是一本兒童讀物，卻對人生、成年人和人性提供了深刻的洞察。</p>
+<p>《小王子》是聖修伯里最成功的作品，全球銷量達約1億4千萬冊，使其成為歷史上最暢銷的書籍之一。此書已被翻譯成超過505種語言和方言，是全球第二多語種的出版物，僅次於《聖經》。《小王子》還被改編為多種藝術形式和媒體，包括有聲書、廣播劇、舞臺劇、電影、電視劇、芭蕾舞及歌劇等。</p>
+<img src="https://a115510005-cpu.github.io/uyu/images/小王子與狐狸仰望星空.png" alt="小王子與狐狸仰望星空" loading="lazy">
+<table><tr><th>日期</th><td>1943年4月（美國：英語、法語）<br>1945年（法國：法語）</td></tr><tr><th>時間</th><td>09:00 ~ 12:00</td></tr><tr><th>地點</th><td>法國</td></tr><tr><th>交通方式</th><td>坐飛機・<a href="https://maps.app.goo.gl/B2aFAVYrBVpFrE1fA">Google 地圖</a></td></tr></table>
+<iframe title="法國地圖" loading="lazy" src="https://www.google.com/maps?q=France&output=embed"></iframe></section>
+<section id="a2"><h2>情節</h2>
+<p>《小王子》講述一位飛行員因飛機故障，迫降在撒哈拉沙漠，並在那裡遇見來自 B-612 小行星的小王子。小王子請飛行員畫一隻羊，兩人因此建立友誼。在相處過程中，小王子分享了自己的經歷。他原本住在一顆小行星上，照顧三座火山和一朵玫瑰花。雖然他深愛玫瑰，卻因不懂如何理解她的愛而選擇離開，開始探索宇宙。</p>
+<p>旅途中，他拜訪了六顆星球，遇見國王、自負者、酒鬼、商人、點燈人和地理學家，從他們身上看見大人世界的荒謬與矛盾。</p>
+<p>來到地球後，小王子遇見蛇、狐狸、鐵路扳道工和商人。其中，狐狸教會他「馴服」的意義，讓他明白真正的感情來自付出與陪伴。狐狸也告訴他：「真正重要的東西，用眼睛是看不見的，必須用心去感受。」後來，小王子發現自己的玫瑰之所以獨特，是因為他曾為她付出時間與愛。</p>
+<p>在沙漠中，小王子與飛行員找到水井，解決了缺水危機。然而，小王子思念玫瑰，決定回到自己的星球。他讓蛇咬自己，身體倒下，彷彿離開了地球。故事最後，飛行員修好飛機離開沙漠，卻始終思念小王子。</p>
+<p>這個故事提醒我們，不要因成長而失去純真，也讓我們明白愛、責任、友誼與陪伴才是生命中真正重要的事物。</p>
+<img src="https://a115510005-cpu.github.io/uyu/pictures/the-little-prince-review.webp" alt="小王子書評" loading="lazy"></section>
+<section id="video"><h2>影片</h2><video controls preload="metadata" src="https://a115510005-cpu.github.io/uyu/video/hoang%20tu%20be%20.mp4"></video>
+<ul><li><a href="https://youtu.be/DlZb-ijwbXw">【熱播】小王子</a></li><li><a href="https://youtu.be/ewcYmLguVBs">情節</a></li></ul></section></main>
+<footer><p>© A115510005.uyu</p></footer><script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const track=$('.track');$$('[data-go]').forEach(b=>b.onclick=()=>{const n=track.children.length,i=Math.round(track.scrollLeft/track.clientWidth);track.scrollTo({left:(i+ +b.dataset.go+n)%n*track.clientWidth,behavior:'smooth'})});
+
+document.body.insertAdjacentHTML('beforeend',`<dialog id="auth"><h2></h2><form><input name="user" placeholder="電子郵件" type="email" required><input name="pw" placeholder="密碼（至少 6 個字元）" type="password" minlength="6" required><p class="err"></p><div class="row"><button>確定</button><button type="button" class="alt" id="swap"></button><button type="button" class="alt" data-close>關閉</button></div></form><small>示範功能：資料只存在此瀏覽器，請勿使用真實密碼。</small></dialog>`);
+const auth=$('#auth'),login=$('#login');let reg=false;
+const mode=()=>{auth.querySelector('h2').textContent=reg?'註冊帳號':'登入';$('#swap').textContent=reg?'已有帳號':'建立帳號';auth.querySelector('.err').textContent=''};
+const who=()=>{const u=load('me',null);login.textContent=u?'登出 '+u.split('@')[0]:'登入／註冊'};
+login.onclick=()=>{if(load('me',null)){save('me',null);who()}else{reg=false;mode();auth.showModal()}};
+$('#swap').onclick=()=>{reg=!reg;mode()};
+auth.querySelector('form').onsubmit=e=>{e.preventDefault();const f=e.target,u=f.user.value.toLowerCase(),p=btoa(encodeURIComponent(f.pw.value)),all=load('users',{}),err=f.querySelector('.err');
+if(reg){if(all[u])return err.textContent='此電子郵件已註冊';all[u]=p;save('users',all)}else if(all[u]!==p)return err.textContent='帳號或密碼錯誤';
+save('me',u);f.reset();auth.close();who()};who();
+$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
+const find=$('#find');if(find)find.onsubmit=e=>{e.preventDefault();const q=find.q.value.trim().toLowerCase();let hits=[];
+$$('section p, section li').forEach(p=>{p.style.background='';if(q&&p.textContent.toLowerCase().includes(q)){p.style.background='#ffd45c33';hits.push(p)}});
+$('#found').textContent=q?(hits.length?`找到 ${hits.length} 段相關內容`:'找不到，請試試「玫瑰」或「狐狸」'):'';hits[0]?.scrollIntoView({block:'center'})};
+
+let cart=load('cart2',{});
+const names=['Harry Potter and the Half-Blood Prince',"Harry Potter and the Philosopher's Stone",'Harry Potter and the Deathly Hallows'];
+const qty=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const badge=()=>{$('.bag b').textContent=qty();save('cart2',cart)};badge();
+const box=$('#pay');if(box){
+let step=1,info={};
+const lines=()=>Object.entries(cart).map(([i,n])=>`<div class="row"><span>${names[i]}</span><span><button class="alt" data-i="${i}" data-d="-1">−</button> ${n} <button class="alt" data-i="${i}" data-d="1">＋</button></span></div>`).join('');
+const sum=()=>{const s=qty()*800,f=s&&s<1500?60:0;return `<p>小計 NT$ ${s}<br>運費 NT$ ${f}（滿 1500 免運）<br><b>總計 NT$ ${s+f}</b></p>`};
+const nav=t=>`<p class="err"></p><div class="row"><button type="button" class="alt" id="back">${step>1&&step<5?'上一步':'關閉'}</button>${t?`<button>${t}</button>`:''}</div>`;
+const field=(k,l,x='')=>`<label>${l}<input name="${k}" required ${x}></label>`;
+const draw=()=>{const title=['購物車','收件資料','付款方式','確認訂單','訂購完成'][step-1];let h=`<small>步驟 ${Math.min(step,4)} / 4</small><h2>${title}</h2><form>`;
+if(step==1)h+=qty()?lines()+sum()+nav('前往結帳'):'<p>購物車是空的，請先選一本書。</p>'+nav('');
+if(step==2)h+=field('name','姓名')+field('tel','手機號碼','type="tel" pattern="09[0-9]{8}" placeholder="0912345678"')+field('addr','地址或取貨門市')+nav('下一步');
+if(step==3)h+=['超商取貨付款','銀行轉帳','貨到付款'].map((m,i)=>`<p><label><input type="radio" name="pay" value="${m}" ${i?'':'checked'}>${m}</label></p>`).join('')+nav('下一步');
+if(step==4)h+=lines().replace(/<button.*?<\/button>/g,'')+sum()+'<p id="who"></p>'+nav('送出訂單');
+if(step==5)h+=`<p>感謝您！訂單編號 <b>${info.no}</b></p><p>這是示範訂單，不會實際扣款或出貨。</p>`+nav('');
+box.innerHTML=h+'</form>';
+if(step==2)for(const k of ['name','tel','addr'])box.querySelector(`[name=${k}]`).value=info[k]||'';
+if(step==4)$('#who').textContent=`${info.name}／${info.tel}／${info.addr}／${info.pay}`;
+$('#back').onclick=()=>{if(step>1&&step<5){step--;draw()}else box.close()};
+box.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const i=b.dataset.i;cart[i]+= +b.dataset.d;if(cart[i]<1)delete cart[i];badge();draw()});
+box.querySelector('form').onsubmit=e=>{e.preventDefault();Object.assign(info,Object.fromEntries(new FormData(e.target)));if(step==4){info.no='LP'+Date.now().toString().slice(-8);cart={};badge()}step++;draw()}};
+const open=()=>{step=1;draw();box.showModal()};
+$('.bag').onclick=e=>{e.preventDefault();open()};
+$$('.add').forEach((b,i)=>b.onclick=()=>{cart[i]=Math.min((cart[i]||0)+1,100);badge();b.textContent='已加入 ✓ 再加一本'});
+if(location.hash=='#cart')open()}
+
+const msg=$('#msg');if(msg)msg.onsubmit=e=>{e.preventDefault();location.href=`mailto:a11551005@gm7.usc.edu.tw?subject=${encodeURIComponent('來自 '+msg.n.value)}&body=${encodeURIComponent(msg.m.value)}`;$('#sent').textContent='已開啟郵件程式，請在那裡按「傳送」。'};
+</script><script>{
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const el=(cls,text,x,y,ms)=>{const e=document.createElement('span');e.className=cls;e.textContent=text;e.style.left=x+'px';e.style.top=y+'px';document.body.append(e);setTimeout(()=>e.remove(),ms);return e};
+if(!calm){setInterval(()=>el('shoot','',Math.random()*innerWidth*.7,Math.random()*innerHeight*.4,1500),3500);
+addEventListener('click',e=>{if(e.target.closest('dialog'))return;for(let i=0;i<5;i++)el('spark','✨',e.clientX,e.clientY,900).style.setProperty('--x',(Math.random()*90-45)+'px')})}
+
+const say=document.querySelector('#say');if(say){const seen=new Set;
+const T=[['國王','他說自己統治一切，卻沒有任何臣民。'],['自負者','他只聽得見讚美。'],['酒鬼','他喝酒，是為了忘記喝酒的羞愧。'],['商人','他忙著數星星，以為自己擁有它們。'],['點燈人','他不停點燈熄燈，忠於職守。'],['地理學家','他記錄山河，自己卻從未去看過。']];
+document.querySelectorAll('.planets button').forEach((b,i)=>b.onclick=()=>{seen.add(i);document.querySelector('.on')?.classList.remove('on');b.classList.add('on');say.textContent=`${T[i][0]}：${T[i][1]}（已探訪 ${seen.size} / 6${seen.size==6?'，旅行完成！🎉':''}）`})}
+
+const fox=document.querySelector('.fox');if(fox){let n=0;const m=document.querySelector('meter'),t=document.querySelector('#tame');
+fox.onclick=()=>{n=Math.min(n+1,10);m.value=n;fox.textContent=n==10?'🥰':'🦊';t.textContent=n==10?'馴服成功！「對我來說，你是世界上唯一的。」':n>5?'狐狸慢慢靠近你了……':'耐心一點，再靠近一步。'}}
+
+document.querySelectorAll('article').forEach(a=>{if(calm)return;a.onmousemove=e=>{const r=a.getBoundingClientRect();a.style.transform=`perspective(700px) rotateY(${(e.clientX-r.left)/r.width*12-6}deg) rotateX(${6-(e.clientY-r.top)/r.height*12}deg)`};a.onmouseleave=()=>a.style.transform=''});
+document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',()=>{const a=b.getBoundingClientRect(),c=document.querySelector('.bag').getBoundingClientRect(),f=el('fly','📘',a.left+a.width/2,a.top,850);requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.left=c.left+'px';f.style.top=c.top+'px';f.style.opacity=.3}))}));
+
+document.querySelector('#msg')?.addEventListener('submit',()=>{const p=el('fly','✈️',innerWidth/3,innerHeight*.7,900);requestAnimationFrame(()=>requestAnimationFrame(()=>{p.style.left=innerWidth+'px';p.style.top='0px'}))});
+}</script></body></html>

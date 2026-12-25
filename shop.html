@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>商品｜小王子書店</title><meta name="description" content="推薦書籍與優惠價格">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#17254a;--deep:#0f1933;--paper:#f5f7fc;--star:#ffd45c;--rose:#c92f4f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--night) radial-gradient(#ffffff55 1px,transparent 1.5px) 0 0/90px 90px;color:var(--paper);font:17px/1.9 "Noto Sans TC",sans-serif}
+h1,h2,h3,blockquote{font-family:"Noto Serif TC",serif;line-height:1.4}
+h1{font-size:clamp(2.4rem,7vw,4rem);color:var(--star);margin:.6em 0 .2em}
+a{color:var(--star)}:focus-visible{outline:3px solid var(--star);outline-offset:3px}
+header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:10px 5%;background:var(--deep)}
+.logo img{height:44px;border-radius:50%;display:block}
+nav a{margin-left:24px;color:var(--paper);text-decoration:none}nav a[aria-current]{color:var(--star);border-bottom:2px solid}
+main{max-width:960px;margin:auto;padding:24px 20px 60px}
+img,video,iframe{max-width:100%;width:100%;border:0;border-radius:12px}iframe{height:320px}
+.hero{position:relative}.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:200px 200px 12px 12px}
+.track img{flex:0 0 100%;aspect-ratio:16/9;object-fit:cover;scroll-snap-align:start;border-radius:0}
+.hero button{position:absolute;top:45%;left:10px;width:44px;height:44px;border-radius:50%}.hero button+button{left:auto;right:10px}
+button{border:0;background:var(--star);color:var(--deep);font:700 1rem "Noto Sans TC",sans-serif;padding:8px 18px;border-radius:24px;cursor:pointer}
+blockquote{margin:0 0 24px;font-size:1.35rem}.jump a{margin-right:20px}
+section{scroll-margin-top:80px;margin-top:56px}h2{color:var(--star);font-size:2rem}
+table{width:100%;border-collapse:collapse;margin:24px 0}th,td{border-bottom:1px solid #ffffff33;padding:10px;text-align:left}
+.banner{max-height:340px;object-fit:cover}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+article{display:flex;flex-direction:column;background:var(--paper);color:var(--deep);padding:14px;border-radius:12px}
+article img{aspect-ratio:3/4;object-fit:cover}article h3{font-size:1.1rem}article button{margin-top:auto}
+.price b{color:var(--rose);font-size:1.4rem;margin-left:8px}
+address{font-style:normal;font-size:1.2rem;margin-bottom:24px}address a{overflow-wrap:anywhere}
+footer{text-align:center;padding:24px;background:var(--deep)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+nav{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:4px 16px}nav a{margin:0}
+header button{padding:4px 14px}.bag{position:relative;font-size:1.5rem}.bag b{position:absolute;top:-4px;right:-10px;background:var(--rose);color:#fff;font-size:.75rem;line-height:1;padding:4px 6px;border-radius:9px}
+dialog{width:min(480px,94vw);border:0;border-radius:16px;padding:22px;background:var(--paper);color:var(--deep)}dialog::backdrop{background:#000a}dialog h2{color:var(--deep);margin:0 0 12px;font-size:1.5rem}
+input,textarea,select{width:100%;padding:10px;margin:5px 0 12px;border:1px solid #9aa4bf;border-radius:8px;font:inherit}
+input[type=radio]{width:auto;margin-right:8px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0}.alt{background:#dde2ef}.err{color:var(--rose);min-height:1.5em;margin:0}
+.search{display:flex;gap:8px;margin-bottom:20px}.search input{margin:0}.search button{white-space:nowrap}mark{background:var(--star)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:28px 0}.cards a,.cards div{background:#ffffff14;border-radius:16px;padding:18px;text-align:center;text-decoration:none;color:var(--paper);font-size:1.05rem;transition:transform .2s}.cards a:hover{transform:translateY(-6px)}.cards span{display:block;font-size:2.4rem}
+.sky{height:150px;position:relative;text-align:center;font-size:5rem;line-height:150px}.sky span{display:inline-block;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-18px) rotate(8deg)}}@media(prefers-reduced-motion:reduce){.sky span{animation:none}}
+details{background:#ffffff14;border-radius:12px;padding:12px 18px;margin:10px 0}summary{cursor:pointer;font-weight:700}
+
+.shoot{position:fixed;width:110px;height:2px;background:linear-gradient(90deg,transparent,#fff);pointer-events:none;z-index:1;animation:shoot 1.4s linear forwards}
+@keyframes shoot{to{transform:translate(360px,200px) rotate(29deg);opacity:0}}.shoot{rotate:0deg;transform:rotate(29deg)}
+.spark{position:fixed;pointer-events:none;z-index:9;animation:up .9s ease-out forwards}@keyframes up{to{transform:translate(var(--x),-90px);opacity:0}}
+.planets{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}.planets button{width:96px;height:96px;border-radius:50%;font-size:2.4rem;padding:0;background:radial-gradient(circle at 30% 30%,var(--c),#0f1933);box-shadow:0 0 22px var(--c);transition:transform .25s}.planets button:hover,.planets .on{transform:scale(1.15) rotate(8deg)}
+.say,.game{background:#ffffff14;border-radius:20px;padding:20px;text-align:center;margin:20px 0}.fox{font-size:4.5rem;background:none;padding:0}meter{width:min(320px,90%);height:22px}
+article{transition:transform .15s}.fly{position:fixed;font-size:2rem;z-index:9;pointer-events:none;transition:all .8s cubic-bezier(.5,-.4,.7,1)}
+</style></head><body>
+<header><a class="logo" href="index.html"><img src="https://a115510005-cpu.github.io/uyu/pictures/images.jpg" alt="小王子"></a><nav><a href="index.html">首頁</a><a href="shop.html" aria-current=page>商品</a><a href="contact.html">聯絡</a><a class="bag" href="shop.html#cart" aria-label="購物車">🛒<b>0</b></a><button id="login">登入／註冊</button></nav></header>
+<main><img class="banner" src="https://a115510005-cpu.github.io/uyu/pictures/溫馨童趣書店招牌.png" alt="書店招牌"><h1>推薦產品</h1>
+<div class="grid"><article><img src="https://a115510005-cpu.github.io/uyu/images/Gemini_Generated_Image_5439ir5439ir5439.jpeg" alt="Harry Potter and the Half-Blood Prince" loading="lazy"><h3>Harry Potter and the Half-Blood Prince</h3><p>Harry Potter và Hoàng Tử Lai<br>J.K. Rowling（J.K. 羅琳）<br>數量：100</p><p class="price"><s>原價 NT$ 1200</s> <b>NT$ 800</b></p><button class="add">加入購物車</button></article><article><img src="https://a115510005-cpu.github.io/uyu/images/Gemini_Generated_Image_jtm8r7jtm8r7jtm8.jpeg" alt="Harry Potter and the Philosopher's Stone" loading="lazy"><h3>Harry Potter and the Philosopher's Stone</h3><p>Harry Potter và Hòn Đá Phù Thủy<br>J.K. Rowling（J.K. 羅琳）<br>數量：100</p><p class="price"><s>原價 NT$ 1200</s> <b>NT$ 800</b></p><button class="add">加入購物車</button></article><article><img src="https://a115510005-cpu.github.io/uyu/images/Gemini_Generated_Image_r846pfr846pfr846.jpeg" alt="Harry Potter and the Deathly Hallows" loading="lazy"><h3>Harry Potter and the Deathly Hallows</h3><p>Harry Potter và Bảo Bối Tử Thần<br>J.K. Rowling（J.K. 羅琳）<br>數量：100</p><p class="price"><s>原價 NT$ 1200</s> <b>NT$ 800</b></p><button class="add">加入購物車</button></article></div><dialog id="pay"></dialog></main>
+<footer><p>© A115510005.uyu</p></footer><script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const track=$('.track');$$('[data-go]').forEach(b=>b.onclick=()=>{const n=track.children.length,i=Math.round(track.scrollLeft/track.clientWidth);track.scrollTo({left:(i+ +b.dataset.go+n)%n*track.clientWidth,behavior:'smooth'})});
+
+document.body.insertAdjacentHTML('beforeend',`<dialog id="auth"><h2></h2><form><input name="user" placeholder="電子郵件" type="email" required><input name="pw" placeholder="密碼（至少 6 個字元）" type="password" minlength="6" required><p class="err"></p><div class="row"><button>確定</button><button type="button" class="alt" id="swap"></button><button type="button" class="alt" data-close>關閉</button></div></form><small>示範功能：資料只存在此瀏覽器，請勿使用真實密碼。</small></dialog>`);
+const auth=$('#auth'),login=$('#login');let reg=false;
+const mode=()=>{auth.querySelector('h2').textContent=reg?'註冊帳號':'登入';$('#swap').textContent=reg?'已有帳號':'建立帳號';auth.querySelector('.err').textContent=''};
+const who=()=>{const u=load('me',null);login.textContent=u?'登出 '+u.split('@')[0]:'登入／註冊'};
+login.onclick=()=>{if(load('me',null)){save('me',null);who()}else{reg=false;mode();auth.showModal()}};
+$('#swap').onclick=()=>{reg=!reg;mode()};
+auth.querySelector('form').onsubmit=e=>{e.preventDefault();const f=e.target,u=f.user.value.toLowerCase(),p=btoa(encodeURIComponent(f.pw.value)),all=load('users',{}),err=f.querySelector('.err');
+if(reg){if(all[u])return err.textContent='此電子郵件已註冊';all[u]=p;save('users',all)}else if(all[u]!==p)return err.textContent='帳號或密碼錯誤';
+save('me',u);f.reset();auth.close();who()};who();
+$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
+const find=$('#find');if(find)find.onsubmit=e=>{e.preventDefault();const q=find.q.value.trim().toLowerCase();let hits=[];
+$$('section p, section li').forEach(p=>{p.style.background='';if(q&&p.textContent.toLowerCase().includes(q)){p.style.background='#ffd45c33';hits.push(p)}});
+$('#found').textContent=q?(hits.length?`找到 ${hits.length} 段相關內容`:'找不到，請試試「玫瑰」或「狐狸」'):'';hits[0]?.scrollIntoView({block:'center'})};
+
+let cart=load('cart2',{});
+const names=['Harry Potter and the Half-Blood Prince',"Harry Potter and the Philosopher's Stone",'Harry Potter and the Deathly Hallows'];
+const qty=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const badge=()=>{$('.bag b').textContent=qty();save('cart2',cart)};badge();
+const box=$('#pay');if(box){
+let step=1,info={};
+const lines=()=>Object.entries(cart).map(([i,n])=>`<div class="row"><span>${names[i]}</span><span><button class="alt" data-i="${i}" data-d="-1">−</button> ${n} <button class="alt" data-i="${i}" data-d="1">＋</button></span></div>`).join('');
+const sum=()=>{const s=qty()*800,f=s&&s<1500?60:0;return `<p>小計 NT$ ${s}<br>運費 NT$ ${f}（滿 1500 免運）<br><b>總計 NT$ ${s+f}</b></p>`};
+const nav=t=>`<p class="err"></p><div class="row"><button type="button" class="alt" id="back">${step>1&&step<5?'上一步':'關閉'}</button>${t?`<button>${t}</button>`:''}</div>`;
+const field=(k,l,x='')=>`<label>${l}<input name="${k}" required ${x}></label>`;
+const draw=()=>{const title=['購物車','收件資料','付款方式','確認訂單','訂購完成'][step-1];let h=`<small>步驟 ${Math.min(step,4)} / 4</small><h2>${title}</h2><form>`;
+if(step==1)h+=qty()?lines()+sum()+nav('前往結帳'):'<p>購物車是空的，請先選一本書。</p>'+nav('');
+if(step==2)h+=field('name','姓名')+field('tel','手機號碼','type="tel" pattern="09[0-9]{8}" placeholder="0912345678"')+field('addr','地址或取貨門市')+nav('下一步');
+if(step==3)h+=['超商取貨付款','銀行轉帳','貨到付款'].map((m,i)=>`<p><label><input type="radio" name="pay" value="${m}" ${i?'':'checked'}>${m}</label></p>`).join('')+nav('下一步');
+if(step==4)h+=lines().replace(/<button.*?<\/button>/g,'')+sum()+'<p id="who"></p>'+nav('送出訂單');
+if(step==5)h+=`<p>感謝您！訂單編號 <b>${info.no}</b></p><p>這是示範訂單，不會實際扣款或出貨。</p>`+nav('');
+box.innerHTML=h+'</form>';
+if(step==2)for(const k of ['name','tel','addr'])box.querySelector(`[name=${k}]`).value=info[k]||'';
+if(step==4)$('#who').textContent=`${info.name}／${info.tel}／${info.addr}／${info.pay}`;
+$('#back').onclick=()=>{if(step>1&&step<5){step--;draw()}else box.close()};
+box.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const i=b.dataset.i;cart[i]+= +b.dataset.d;if(cart[i]<1)delete cart[i];badge();draw()});
+box.querySelector('form').onsubmit=e=>{e.preventDefault();Object.assign(info,Object.fromEntries(new FormData(e.target)));if(step==4){info.no='LP'+Date.now().toString().slice(-8);cart={};badge()}step++;draw()}};
+const open=()=>{step=1;draw();box.showModal()};
+$('.bag').onclick=e=>{e.preventDefault();open()};
+$$('.add').forEach((b,i)=>b.onclick=()=>{cart[i]=Math.min((cart[i]||0)+1,100);badge();b.textContent='已加入 ✓ 再加一本'});
+if(location.hash=='#cart')open()}
+
+const msg=$('#msg');if(msg)msg.onsubmit=e=>{e.preventDefault();location.href=`mailto:a11551005@gm7.usc.edu.tw?subject=${encodeURIComponent('來自 '+msg.n.value)}&body=${encodeURIComponent(msg.m.value)}`;$('#sent').textContent='已開啟郵件程式，請在那裡按「傳送」。'};
+</script><script>{
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const el=(cls,text,x,y,ms)=>{const e=document.createElement('span');e.className=cls;e.textContent=text;e.style.left=x+'px';e.style.top=y+'px';document.body.append(e);setTimeout(()=>e.remove(),ms);return e};
+if(!calm){setInterval(()=>el('shoot','',Math.random()*innerWidth*.7,Math.random()*innerHeight*.4,1500),3500);
+addEventListener('click',e=>{if(e.target.closest('dialog'))return;for(let i=0;i<5;i++)el('spark','✨',e.clientX,e.clientY,900).style.setProperty('--x',(Math.random()*90-45)+'px')})}
+
+const say=document.querySelector('#say');if(say){const seen=new Set;
+const T=[['國王','他說自己統治一切，卻沒有任何臣民。'],['自負者','他只聽得見讚美。'],['酒鬼','他喝酒，是為了忘記喝酒的羞愧。'],['商人','他忙著數星星，以為自己擁有它們。'],['點燈人','他不停點燈熄燈，忠於職守。'],['地理學家','他記錄山河，自己卻從未去看過。']];
+document.querySelectorAll('.planets button').forEach((b,i)=>b.onclick=()=>{seen.add(i);document.querySelector('.on')?.classList.remove('on');b.classList.add('on');say.textContent=`${T[i][0]}：${T[i][1]}（已探訪 ${seen.size} / 6${seen.size==6?'，旅行完成！🎉':''}）`})}
+
+const fox=document.querySelector('.fox');if(fox){let n=0;const m=document.querySelector('meter'),t=document.querySelector('#tame');
+fox.onclick=()=>{n=Math.min(n+1,10);m.value=n;fox.textContent=n==10?'🥰':'🦊';t.textContent=n==10?'馴服成功！「對我來說，你是世界上唯一的。」':n>5?'狐狸慢慢靠近你了……':'耐心一點，再靠近一步。'}}
+
+document.querySelectorAll('article').forEach(a=>{if(calm)return;a.onmousemove=e=>{const r=a.getBoundingClientRect();a.style.transform=`perspective(700px) rotateY(${(e.clientX-r.left)/r.width*12-6}deg) rotateX(${6-(e.clientY-r.top)/r.height*12}deg)`};a.onmouseleave=()=>a.style.transform=''});
+document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',()=>{const a=b.getBoundingClientRect(),c=document.querySelector('.bag').getBoundingClientRect(),f=el('fly','📘',a.left+a.width/2,a.top,850);requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.left=c.left+'px';f.style.top=c.top+'px';f.style.opacity=.3}))}));
+
+document.querySelector('#msg')?.addEventListener('submit',()=>{const p=el('fly','✈️',innerWidth/3,innerHeight*.7,900);requestAnimationFrame(()=>requestAnimationFrame(()=>{p.style.left=innerWidth+'px';p.style.top='0px'}))});
+}</script></body></html>
